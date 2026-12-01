@@ -199,8 +199,19 @@ document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const a=e.targ
 setInterval(()=>{if(!meta||!meta.p2||st.view!=="room")return;const t=$("#timer");if(t){t.textContent="⏱ "+fmt(remaining());t.classList.toggle("low",remaining()<60000)}if(lost()&&!lostShown){lostShown=true;render()}},1000);
 // ---------- LOCAL BACKEND (used only when served by server.js)
 function localDb(){const nm=p=>p.split("/").pop(),snap=(id,d)=>({id,exists:d!==undefined,data:()=>d,metadata:{}});
- const call=(op,path,data)=>fetch("/api/"+op,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path,data})}).then(r=>{if(!r.ok)throw new Error("Server error");return r.json()});
- const watch=(type,path,cb,err)=>{const es=new EventSource("/api/watch?type="+type+"&path="+encodeURIComponent(path));es.onmessage=e=>cb(JSON.parse(e.data));es.onerror=()=>err&&err({message:"Connection to server lost"});return()=>es.close()};
+ const call=(op,path,data)=>fetch("/api/"+op,{method:"POST",headers:{"Content-Type":"application/json","Cache-Control":"no-cache"},body:JSON.stringify({path,data})}).then(r=>{if(!r.ok)throw new Error("Server error");return r.json()});
+ const watch=(type,path,cb,err)=>{
+   let stopped=false;
+   const poll=async()=>{
+     if(stopped)return;
+     try{
+       if(type==="doc"){const r=await call("get",path);cb(snap(nm(path),r.data))}
+       else{const r=await call("getcol",path);cb({docs:r.docs.map(x=>snap(x.id,x.data))})}
+     }catch(e){err&&err(e)}
+   };
+   poll();const timer=setInterval(poll,750);
+   return()=>{stopped=true;clearInterval(timer)};
+ };
  const doc=path=>({id:nm(path),path,get:()=>call("get",path).then(r=>snap(nm(path),r.data)),set:d=>call("set",path,d),update:d=>call("update",path,d),onSnapshot:(n,e)=>watch("doc",path,m=>n(snap(nm(path),m.data)),e),collection:p=>col(path+"/"+p)});
  const col=path=>({doc:id=>doc(path+"/"+id),add:d=>call("set",path+"/"+Math.random().toString(36).slice(2,12),d),onSnapshot:(n,e)=>watch("col",path,m=>n({docs:m.docs.map(x=>snap(x.id,x.data))}),e)});
  return{doc,collection:col}}
