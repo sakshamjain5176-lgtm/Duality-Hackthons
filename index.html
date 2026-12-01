@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two Halves of a Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8e1b20;--red2:#b83a30;--ink:#3b2514;--bg:#e8d3a2;--card:#f5e7c4;--pink:#ead6a4;--line:#b5935a;--mute:#7a5a36;--paper:#f9edd0;--sh:0 6px 22px rgba(70,40,10,.32);--tex:.18;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f0dfb5;--bg:#1c1209;--card:#2b1d10;--pink:#3a2916;--line:#74542b;--mute:#c4a475;--paper:#35261a;--red:#c0392f;--red2:#e0584a;--sh:0 6px 22px rgba(0,0,0,.55);--tex:.08}}
+:root[data-theme="dark"]{--ink:#f0dfb5;--bg:#1c1209;--card:#2b1d10;--pink:#3a2916;--line:#74542b;--mute:#c4a475;--paper:#35261a;--red:#c0392f;--red2:#e0584a;--sh:0 6px 22px rgba(0,0,0,.55);--tex:.08}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(ellipse at center,transparent 45%,rgba(90,55,15,.38)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),var(--bg);background-blend-mode:normal;color:var(--ink);font:18px/1.5 "IM Fell English",Georgia,serif;min-height:100%}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.2;letter-spacing:.02em}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;border-bottom:2px double var(--line);padding-bottom:8px}
+.brand{font-family:Cinzel,Georgia,serif;font-weight:800;color:var(--red);font-size:20px;letter-spacing:.08em}
+.card{background:var(--card);border:3px double var(--line);border-radius:6px;box-shadow:var(--sh),inset 0 0 40px rgba(140,95,35,.16);padding:20px;animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.btn{border:1px solid rgba(0,0,0,.35);border-radius:999px;padding:11px 24px;font:600 14px Cinzel,Georgia,serif;letter-spacing:.06em;cursor:pointer;background:radial-gradient(circle at 35% 30%,var(--red2),var(--red) 70%);color:#fbeed0;box-shadow:0 4px 10px rgba(60,20,10,.4),inset 0 1px 2px rgba(255,255,255,.25);transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--red);border:1.5px solid var(--red);box-shadow:none}.btn.sm{padding:6px 14px;font-size:12px}
+input,select{width:100%;padding:11px 13px;border-radius:4px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:18px "IM Fell English",Georgia,serif;box-shadow:inset 0 1px 4px rgba(90,55,15,.2)}
+input:focus{outline:2px solid var(--red2);border-color:transparent}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding:30px 0}
+.hero h1{font-size:clamp(30px,5.4vw,54px);font-weight:800}.hero h1 em{color:var(--red);font-style:italic;font-family:"IM Fell English",Georgia,serif}
+.mute{color:var(--mute)}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.chip{display:inline-block;padding:3px 12px;border-radius:3px;background:var(--pink);color:var(--red);border:1px solid var(--line);font:600 12px Cinzel,Georgia,serif;letter-spacing:.04em}
+.code{font:800 44px Cinzel,serif;letter-spacing:.2em;color:var(--red)}
+.maps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.mp{border:2px solid var(--line);border-radius:4px;padding:12px;cursor:pointer;text-align:left;background:var(--paper);color:var(--ink);font:inherit;transition:.2s}
+.mp.on{border-color:var(--red);background:var(--pink);transform:scale(1.03);box-shadow:0 0 0 2px var(--red) inset}.mp b{display:block;font-family:Cinzel,serif}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:6px;background:var(--pink);border:1px solid var(--line);padding:5px;border-radius:4px;width:fit-content;margin:12px 0}
+.tabs button{border:0;background:none;color:var(--red);padding:7px 18px;border-radius:3px;font:600 13px Cinzel,serif;letter-spacing:.05em;cursor:pointer}.tabs .on{background:var(--red);color:#fbeed0}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.map{width:100%;height:auto;border-radius:4px;display:block;border:2px solid var(--line);box-shadow:inset 0 0 30px rgba(120,80,30,.35)}
+.loc{cursor:pointer}.loc circle{transition:.2s}.loc:hover circle{r:3.4}
+.lbl{font:600 3px "IM Fell English",Georgia,serif;font-style:italic;fill:var(--ink)}
+.thread{fill:none;stroke:var(--red);stroke-width:1.1;stroke-linecap:round;transition:stroke-dasharray 2s ease-in-out;filter:drop-shadow(0 0 .8px var(--red2))}
+.pulse{animation:pl 1.6s infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{50%{transform:scale(1.7);opacity:.35}}
+.clue{background:var(--pink);border-radius:3px;padding:14px;margin:10px 0;border-left:5px solid var(--red);box-shadow:inset 0 0 14px rgba(120,80,30,.18)}
+.feed{height:230px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px}
+.msg{max-width:85%;padding:8px 12px;border-radius:4px;background:var(--pink);border:1px solid var(--line);font-size:16px}.msg.me{align-self:flex-end;background:var(--red);color:#fbeed0;border-color:transparent}.msg small{display:block;opacity:.7;font-size:12px;font-style:italic}
+.msg.clue{border:1.5px dashed var(--red)}
+.row{display:flex;gap:8px}.dots{display:flex;gap:6px}.dot{width:12px;height:12px;border-radius:50%;background:transparent;border:1.5px solid var(--line)}.dot.on{background:var(--red);border-color:var(--red);box-shadow:0 0 6px var(--red2)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:4px;z-index:9;box-shadow:var(--sh);max-width:90vw}
+.err{color:var(--red);font-weight:600;min-height:22px}.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.timer{font:800 20px Cinzel,serif;color:var(--red)}.timer.low{animation:pl 1s infinite}
+.win{text-align:center}.win h1{font-size:clamp(30px,6vw,52px);color:var(--red)}
+.heart{position:fixed;top:-20px;font-size:22px;color:var(--red);animation:fall 4s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:800px){.hero,.cols{grid-template-columns:1fr}.maps{grid-template-columns:1fr}}
+</style></head><body><div class="wrap" id="app"></div><div id="fx"></div>
+<script>
+"use strict";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,"");
+// ---------- DATA: three maps. loc = [name,x,y,side]  (A = Player 1 half, B = Player 2 half)
+const MAPS={
+rose:{name:"Rose Harbor",level:"Easy",mins:15,dest:["The Red Bridge",50,48],locs:{lh:["Lighthouse",16,20,"A"],mill:["Old Mill",28,58,"A"],orch:["Orchard",14,82,"A"],fount:["Fountain",76,18,"B"],clock:["Clock Tower",84,56,"B"],chap:["Chapel",70,82,"B"]},
+puz:[{t:"The Keeper’s Code",a:"lh",b:"fount",ca:"Scratched on the lantern: the first two digits of the harbor code are 4 and 7.",cb:"Carved on the fountain: the code’s last two digits are 1 and 3. Joined in order, they open the harbor gate.",q:"Enter the four-digit harbor code.",ans:["4713"],hint:"Put Player 1’s digits first, then Player 2’s."},
+{t:"The Shifted Word",a:"mill",b:"clock",ca:"A faded scroll reads: FDVWOH",cb:"Mill wheel inscription: ‘Every letter was moved three places forward in the alphabet.’",q:"What word is hidden?",ans:["castle"],hint:"Shift each letter back three places: F becomes C."},
+{t:"The Riddle of Keys",a:"orch",b:"chap",ca:"Orchard gate: ‘I have keys, but open no locks.’",cb:"Chapel wall: ‘I have space, but no room. You can enter, but never leave.’",q:"What am I?",ans:["keyboard"],hint:"You may be using one right now."}]},
+garden:{name:"Moonlit Garden",level:"Medium",mins:12,dest:["The Moon Gate",50,50],locs:{arb:["Arbor",18,22,"A"],pond:["Pond",30,62,"A"],hedge:["Hedge Maze",14,84,"A"],stat:["Owl Statue",78,20,"B"],glass:["Greenhouse",86,58,"B"],gate:["Iron Gate",66,84,"B"]},
+puz:[{t:"Count & Multiply",a:"arb",b:"stat",ca:"Hung along the arbor: 6 paper lanterns.",cb:"Around the statue: 5 stone owls. The latch needs lanterns × owls.",q:"Enter the latch number.",ans:["30"],hint:"6 × 5."},
+{t:"The Night Cipher",a:"pond",b:"glass",ca:"Floating on the pond: RTTS",cb:"Greenhouse glass: ‘Letters were pushed five places forward.’",q:"What word is hidden?",ans:["moon"],hint:"R is five letters after M."},
+{t:"The Doubling Path",a:"hedge",b:"gate",ca:"Hedge tiles read: 3, 6, 12, 24, …",cb:"Gate plaque: ‘Enter the next number in the hedge’s sequence.’",q:"What number comes next?",ans:["48"],hint:"Each tile doubles the one before."}]},
+archive:{name:"Obsidian Archive",level:"Hard",mins:10,dest:["The Obsidian Throne",50,46],locs:{vault:["Vault",15,18,"A"],scr:["Scriptorium",30,48,"A"],crypt:["Crypt",14,70,"A"],tower:["Bell Tower",32,88,"A"],lens:["Lens Room",78,14,"B"],ink:["Ink Room",86,42,"B"],gal:["Gallery",70,66,"B"],well:["Dry Well",84,86,"B"]},
+puz:[{t:"The Broken Word",a:"vault",b:"lens",ca:"Lock letters 1–3: V · A · U",cb:"Lock letters 4–5: L · T. The word means a place of safekeeping.",q:"Enter the word.",ans:["vault"],hint:"Combine the letters in order."},
+{t:"Roman Candles",a:"scr",b:"ink",ca:"The door is marked with the numeral XIV.",cb:"Candles lit in the ink room: 3. The seal opens with numeral × candles.",q:"Enter the seal number.",ans:["42"],hint:"XIV is fourteen."},
+{t:"The Seven Shift",a:"crypt",b:"gal",ca:"Crypt inscription: LJOV",cb:"Gallery plaque: ‘Each letter was moved seven places forward.’",q:"What word is hidden?",ans:["echo"],hint:"L is seven letters after E."},
+{t:"The Last Riddle",a:"tower",b:"well",ca:"Tower stone: ‘The more of me you take…’",cb:"Well stone: ‘…the more of me you leave behind.’",q:"What am I?",ans:["footsteps","footstep","steps","step"],hint:"Think of walking along a beach."}]}};
+// ---------- STATE
+let db=null,code="",role="",meta=null,solved=[],feed=[],pieces={},unsubs=[],lastF={},lostShown=false;
+let st={view:"landing",tab:"mine",err:"",d:{},sel:null,hints:{},pick:"rose",toast:"",busy:false,shake:false};
+let pid;try{pid=localStorage.getItem("tm_pid")||("p"+Math.random().toString(36).slice(2,10));localStorage.setItem("tm_pid",pid)}catch(e){pid="p"+Math.random().toString(36).slice(2,10)}
+const $=s=>document.querySelector(s);
+const M=()=>MAPS[meta.map];
+const done=()=>new Set(solved.filter(s=>s.round===meta.round).map(s=>s.i));
+const K=()=>done().size, fin=()=>!!meta&&K()>=M().puz.length;
+const finTs=()=>Math.max(...solved.filter(s=>s.round===meta.round).map(s=>s.ts));
+const myName=()=>role==="A"?meta.n1:meta.n2, otherName=()=>role==="A"?meta.n2:meta.n1;
+const remaining=()=>M().mins*60000-((fin()?finTs():Date.now())-meta.startedAt);
+const lost=()=>meta&&meta.p2&&!fin()&&remaining()<=0;
+const fmt=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function toast(t){st.toast=t;render();clearTimeout(toast.t);toast.t=setTimeout(()=>{st.toast="";render()},2600)}
+// ---------- ROOM LOGIC
+const R=()=>db.doc("rooms/"+code);
+async function createRoom(){
+  const name=(st.d.name||"").trim();if(!name)return setErr("Please enter your name.");
+  if(!db)return setErr("Real-time rooms are unavailable here. Open this page signed in to Claude.");
+  try{st.busy=true;render();const al="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let c,tries=0;
+    do{c=Array.from({length:5},()=>al[Math.floor(Math.random()*al.length)]).join("");tries++}while((await db.doc("rooms/"+c).get()).exists&&tries<8);
+    await db.doc("rooms/"+c).set({map:st.pick,round:1,p1:pid,p2:"",n1:name,n2:"",startedAt:0,created:Date.now()});
+    code=c;role="A";enter()}catch(e){fail(e)}
+}
+async function joinRoom(auto){
+  const c=(auto||st.d.jcode||"").toUpperCase().replace(/[^A-Z0-9]/g,""),name=(st.d.name||"").trim();
+  if(!db)return setErr("Real-time rooms are unavailable here. Open this page signed in to Claude.");
+  if(!auto&&!name)return setErr("Please enter your name.");if(c.length!==5)return setErr("Room codes have 5 characters.");
+  try{st.busy=true;render();const s=await db.doc("rooms/"+c).get();if(!s.exists){st.busy=false;return setErr("No room found with that code.")}
+    const m=s.data();code=c;
+    if(m.p1===pid)role="A";else if(m.p2===pid)role="B";
+    else if(!m.p2){role="B";await db.doc("rooms/"+c).update({p2:pid,n2:name||"Player 2",startedAt:Date.now()})}
+    else{st.busy=false;code="";return setErr("That room already has two players.")}
+    enter()}catch(e){fail(e)}
+}
+function enter(){try{localStorage.setItem("tm_room",code)}catch(e){}
+  st.busy=false;st.err="";st.view="room";st.tab="mine";st.sel=null;st.hints={};lostShown=false;
+  const r=R();unsubs.forEach(u=>u());unsubs=[
+   r.onSnapshot(s=>{if(!s.exists){leave("That room no longer exists.");return}const nr=meta&&meta.round!==s.data().round;meta=s.data();if(nr){st.hints={};st.sel=null;lostShown=false}render()},fail),
+   r.collection("solved").onSnapshot(s=>{solved=s.docs.map(d=>d.data());render()},fail),
+   r.collection("feed").onSnapshot(s=>{feed=s.docs.map(d=>d.data()).sort((a,b)=>a.ts-b.ts);render()},fail),
+   r.collection("pieces").onSnapshot(s=>{pieces={};s.docs.forEach(d=>{const x=d.data();pieces[x.round+x.side]=1});render()},fail)];render()}
+function leave(msg){unsubs.forEach(u=>u());unsubs=[];meta=null;solved=[];feed=[];pieces={};code="";try{localStorage.removeItem("tm_room")}catch(e){}st.view="lobby";st.err=msg||"";render()}
+function fail(e){st.busy=false;st.err="Something went wrong: "+(e&&e.message||e);render()}
+function setErr(t){st.err=t;st.busy=false;render()}
+async function submit(){
+  const p=M().puz[[...Array(M().puz.length).keys()].find(i=>!done().has(i))],i=M().puz.indexOf(p),v=st.d.ans||"";
+  if(!norm(v))return toast("Type an answer first.");
+  if(p.ans.some(a=>norm(a)===norm(v))){st.d.ans="";try{await R().collection("solved").doc("r"+meta.round+"p"+i).set({round:meta.round,i,by:role,ts:Date.now()});toast("The red thread tightens… ✦")}catch(e){fail(e)}}
+  else{st.shake=true;render();setTimeout(()=>{st.shake=false;render()},450);toast("Not quite. Compare both clues again.")}
+}
+async function post(kind,text){if(!text.trim())return;try{await R().collection("feed").add({round:meta.round,side:role,name:myName(),kind,text:text.trim().slice(0,300),ts:Date.now()})}catch(e){fail(e)}}
+async function sharePiece(){try{await R().collection("pieces").doc("r"+meta.round+role).set({round:meta.round,side:role})}catch(e){fail(e)}}
+async function restart(id){try{await R().update({map:id||meta.map,round:meta.round+1,startedAt:Date.now()})}catch(e){fail(e)}}
+// ---------- MAP RENDERING
+function zig(side){let d=side==="A"?"M0 0H50":"M100 0H50",x=[48.5,51.5];for(let y=8,j=0;y<=100;y+=8,j++)d+=`L${x[j%2]} ${y}`;return d+(side==="A"?"L0 100Z":"L100 100Z")}
+function mapSVG(o){const m=MAPS[o.map],pts=[];m.puz.forEach(p=>pts.push(m.locs[p.a],m.locs[p.b]));pts.push(m.dest);
+  const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][1]-pts[i-1][1],pts[i][2]-pts[i-1][2]));
+  let d=`M${pts[0][1]} ${pts[0][2]}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],s=i%2?1:-1,cx=(a[1]+b[1])/2+(b[2]-a[2])*.18*s,cy=(a[2]+b[2])/2-(b[1]-a[1])*.18*s;d+=`Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b[1]} ${b[2]}`}
+  const k=o.k,idx=o.fin?pts.length-1:2*k-1,f=k?cum[idx]/cum[pts.length-1]:0,prev=lastF[o.key]||0;lastF[o.key]=f;
+  const sides=o.sides,cur=o.fin?-1:k,ds=o.done;let s=`<svg class="map" viewBox="0 0 100 100" role="img" aria-label="Treasure map"><defs><clipPath id="c${o.key}">${o.clip==="A"?'<rect width="50" height="100"/>':o.clip==="B"?'<rect x="50" width="50" height="100"/>':'<rect width="100" height="100"/>'}</clipPath></defs><rect width="100" height="100" fill="var(--pink)"/>`;
+  const piece=(sd,has)=>has?`<path d="${zig(sd)}" fill="var(--paper)" stroke="var(--red)" stroke-width=".4" stroke-dasharray="1.2 1"/>`:`<path d="${zig(sd)}" fill="none" stroke="var(--line)" stroke-width=".5" stroke-dasharray="2 2"/><text x="${sd==="A"?25:75}" y="50" text-anchor="middle" class="lbl" style="font-size:5px;fill:var(--mute)">?</text>`;
+  s+=piece("A",sides.includes("A"))+piece("B",sides.includes("B"));
+  s+=`<g clip-path="url(#c${o.key})" opacity=".9">`;
+  for(let i=10;i<100;i+=10)s+=`<path d="M${i} 0V100M0 ${i}H100" stroke="var(--line)" stroke-width=".15"/>`;
+  if(sides.includes("A"))s+=`<path d="M0 34Q20 40 26 30T44 44V50Q30 56 20 72T0 70Z" fill="var(--line)" opacity=".3"/>`;
+  if(sides.includes("B"))s+=`<path d="M100 30Q82 34 74 46T56 54V60Q70 70 80 78T100 80Z" fill="var(--line)" opacity=".3"/>`;
+  s+=`<g clip-path="url(#c${o.key})"><path d="${d}" fill="none" stroke="var(--red2)" stroke-width="2.2" opacity=".25" style="stroke-dasharray:${f} 2" pathLength="1"/><path class="thread" pathLength="1" d="${d}" data-key="${o.key}" data-f="${f}" style="stroke-dasharray:${prev} 2;opacity:${f||prev?1:0}"/></g></g>`;
+  Object.entries(m.locs).forEach(([id,l])=>{if(!sides.includes(l[3])||(o.only&&l[3]!==o.only))return;
+    const pi=m.puz.findIndex(p=>p.a===id||p.b===id),ok=ds.has(pi),isCur=pi===cur;
+    s+=`<g class="loc" data-act="loc" data-id="${id}"><circle cx="${l[1]}" cy="${l[2]}" r="2.6" fill="${ok?"var(--red)":"var(--card)"}" stroke="var(--red)" stroke-width=".7"/>${isCur?`<circle class="pulse" cx="${l[1]}" cy="${l[2]}" r="2.6" fill="var(--red2)"/>`:""}<text x="${l[1]}" y="${l[2]+6}" text-anchor="middle" class="lbl">${esc(l[0])}</text></g>`});
+  if(o.fin)s+=`<g><circle class="pulse" cx="${m.dest[1]}" cy="${m.dest[2]}" r="4" fill="var(--red2)"/><circle cx="${m.dest[1]}" cy="${m.dest[2]}" r="3" fill="var(--red)" stroke="#fff" stroke-width=".8"/><text x="${m.dest[1]}" y="${m.dest[2]+9}" text-anchor="middle" class="lbl" style="font-size:4px;font-weight:800;fill:var(--red)">✦ ${esc(m.dest[0])}</text></g>`;
+  return s+"</svg>"}
+// ---------- VIEWS
+const nav=()=>`<div class="nav"><span class="brand">✦ Two Halves</span><span>${code?`<button class="btn ghost sm" data-act="leave">Leave room</button>`:`<button class="btn ghost sm" data-act="lobby">Play</button>`}</span></div>`;
+const heroThread=`<svg viewBox="0 0 300 220" style="width:100%;border:2px solid var(--line);border-radius:4px"><rect width="300" height="220" fill="var(--pink)"/><path d="M150 0L146 20L154 40L146 60L154 80L146 100L154 120L146 140L154 160L146 180L154 200L150 220" stroke="var(--red)" stroke-dasharray="3 3" fill="none" opacity=".4"/><path class="thread" pathLength="1" style="stroke-dasharray:1 2;animation:dr 4s ease-in-out infinite alternate;stroke-width:2.5" d="M40 170Q70 60 120 110T190 70T262 40"/><circle cx="40" cy="170" r="7" fill="var(--card)" stroke="var(--red)" stroke-width="3"/><circle cx="262" cy="40" r="9" fill="var(--red)"/><text x="75" y="205" font-size="14" font-style="italic" fill="var(--mute)">your half</text><text x="195" y="205" font-size="14" font-style="italic" fill="var(--mute)">their half</text></svg><style>@keyframes dr{from{stroke-dasharray:0 2}to{stroke-dasharray:1 2}}</style>`;
+function landing(){return nav()+`<div class="hero"><div><span class="chip">Red String Theory · a two-player mystery</span><h1 style="margin:14px 0">Two strangers. Two halves of a map. <em>One red thread.</em></h1><p class="mute">Each of you holds only half of a treasure map and a different set of clues. Join the same room, talk, share what you see, and let the thread reveal the place you were meant to meet.</p><p><button class="btn" data-act="lobby">Begin the mystery</button></p></div><div class="card">${heroThread}</div></div>
+<div class="grid3"><div class="card"><h3>I · Meet</h3><p class="mute">One of you creates a room and shares its 5-letter code. The other joins from any device.</p></div><div class="card"><h3>II · Share</h3><p class="mute">Your clues are private. Describe them, post them, and slide your map piece into the shared table.</p></div><div class="card"><h3>III · Reveal</h3><p class="mute">Every solved puzzle pulls the red thread further, until it ties both halves to the meeting point.</p></div></div>`}
+function lobby(){const mp=Object.entries(MAPS).map(([id,m])=>`<button class="mp ${st.pick===id?"on":""}" data-act="pick" data-id="${id}"><b>${m.name}</b><span class="mute">${m.level} · ${m.puz.length} puzzles · ${m.mins} min</span></button>`).join("");
+return nav()+`<div class="cols"><div class="card"><h2>Create a room</h2><p class="mute">You will be Player 1 and hold the left half.</p><input id="name" placeholder="Your name" maxlength="20" value="${esc(st.d.name||"")}"><div class="maps">${mp}</div><button class="btn" data-act="create" ${st.busy?"disabled":""}>Create room</button></div>
+<div class="card"><h2>Join a room</h2><p class="mute">Enter the code your partner shared. You will be Player 2 and hold the right half.</p><input id="jcode" placeholder="ROOM CODE" maxlength="5" style="text-transform:uppercase;letter-spacing:.3em;font-weight:700" value="${esc(st.d.jcode||"")}" data-enter="join"><p><button class="btn" data-act="join" ${st.busy?"disabled":""}>Join room</button></p></div></div><p class="err">${esc(st.err)}</p>${db?"":`<p class="mute">Note: live rooms need the Claude database. It isn’t available in this view.</p>`}`}
+function waiting(){return nav()+`<div class="card win"><span class="chip">Player 1 · ${esc(meta.n1)}</span><h2 style="margin:14px 0">Waiting for your partner…</h2><div class="code">${esc(code)}</div><p class="mute">Send this code to the other player. This page updates the moment they join.</p><p><button class="btn ghost" data-act="copy">Copy code</button></p><div style="max-width:380px;margin:auto">${heroThread}</div></div>`}
+function head(){const m=M();return nav()+`<div class="bar"><div><span class="chip">${m.name} · ${m.level}</span> <span class="chip">Room ${esc(code)}</span> <span class="chip">You: Player ${role==="A"?1:2} (${esc(myName())})</span> <span class="chip">With ${esc(otherName())}</span></div><div class="timer ${remaining()<60000?"low":""}" id="timer">⏱ ${fmt(remaining())}</div></div>`}
+function curIdx(){const d=done();return M().puz.findIndex((p,i)=>!d.has(i))}
+function mine(){const m=M(),i=curIdx(),p=m.puz[i],d=done(),sel=st.sel,
+  dots=m.puz.map((_,j)=>`<span class="dot ${d.has(j)?"on":""}"></span>`).join("");
+  let panel="";if(sel){const l=m.locs[sel],pi=m.puz.findIndex(q=>q.a===sel||q.b===sel),q=m.puz[pi];panel=`<div class="clue"><b>📍 ${esc(l[0])}</b><br>${pi<=i?esc(role==="A"?q.ca:q.cb):"The ink here is too faint to read. Solve the earlier clues first."}</div>`}
+  return `<div class="cols"><div class="card"><div class="bar"><h3>Your half of the map</h3><span class="mute">Only you can see this</span></div>${mapSVG({map:meta.map,k:K(),fin:false,sides:role,clip:role,key:"m"+role,done:d,only:role})}<p class="mute">Tap a location to read what it says.</p></div>
+  <div class="card"><div class="bar"><h3>Puzzle ${i+1}: ${esc(p.t)}</h3><div class="dots">${dots}</div></div>
+  <div class="clue"><b>Your clue</b><br>${esc(role==="A"?p.ca:p.cb)}</div>${panel}
+  <p class="mute">Your partner holds a different clue for the same puzzle. Tell them what yours says, or share it with one tap.</p>
+  <div class="row"><button class="btn sm" data-act="shareclue">Share my clue</button><button class="btn ghost sm" data-act="tab" data-id="shared">Go to shared room →</button></div></div></div>`}
+function shared(){const m=M(),i=curIdx(),p=m.puz[i],d=done(),r=meta.round,has=s=>!!pieces[r+s],sides=(has("A")?"A":"")+(has("B")?"B":""),
+  msgs=feed.filter(x=>x.round===r).map(x=>`<div class="msg ${x.side===role?"me":""} ${x.kind}"><small>${x.kind==="clue"?"📜 clue · ":""}${esc(x.name)}</small>${esc(x.text)}</div>`).join("")||`<p class="mute">Nothing shared yet. Say hello and describe your clue.</p>`,
+  hint=st.hints[i]?`<div class="clue">💡 ${esc(p.hint)}</div>`:`<button class="btn ghost sm" data-act="hint">Need a hint?</button>`;
+  return `<div class="cols"><div class="card"><h3>The shared table</h3>${mapSVG({map:meta.map,k:K(),fin:false,sides,clip:"",key:"s",done:d})}
+  <div class="row" style="margin-top:10px">${has(role)?`<span class="chip">✓ You placed your piece</span>`:`<button class="btn sm" data-act="piece">Place my map piece here</button>`}<span class="chip">${has("A")?"✓":"…"} Player 1 · ${has("B")?"✓":"…"} Player 2</span></div></div>
+  <div class="card"><h3>Puzzle ${i+1}: ${esc(p.t)}</h3><p>${esc(p.q)}</p><div class="row ${st.shake?"shake":""}"><input id="ans" placeholder="Your answer" value="${esc(st.d.ans||"")}" data-enter="submit"><button class="btn" data-act="submit">Solve</button></div><p>${hint}</p>
+  <h3 style="font-size:17px">Conversation</h3><div class="feed" id="feed">${msgs}</div><div class="row"><input id="chat" placeholder="Describe your clue…" maxlength="300" value="${esc(st.d.chat||"")}" data-enter="send"><button class="btn sm" data-act="send">Send</button></div></div></div>`}
+function room(){if(!meta)return nav()+`<div class="card win"><h3>Connecting…</h3><p class="mute">${esc(st.err)}</p></div>`;
+  if(!meta.p2)return waiting();
+  if(fin()){confetti();return finale()}
+  if(lost())return head()+`<div class="card win"><h1>The thread went slack</h1><p class="mute">Time ran out before the meeting point was found.</p><p><button class="btn" data-act="again">Try this map again</button></p></div>`;
+  return head()+`<div class="tabs"><button class="${st.tab==="mine"?"on":""}" data-act="tab" data-id="mine">My half</button><button class="${st.tab==="shared"?"on":""}" data-act="tab" data-id="shared">Shared room</button></div>${st.tab==="mine"?mine():shared()}<p class="err">${esc(st.err)}</p>`}
+function finale(){const m=M(),el=finTs()-meta.startedAt,opts=Object.entries(MAPS).map(([id,x])=>`<option value="${id}" ${id===meta.map?"selected":""}>${x.name} (${x.level})</option>`).join("");
+  return nav()+`<div class="card win"><span class="chip">Final revelation</span><h1 style="margin:10px 0">${esc(m.dest[0])}</h1><p class="mute">${esc(meta.n1)} and ${esc(meta.n2)} joined both halves in ${fmt(el)}. Neither of you could have found it alone.</p>
+  <div style="max-width:560px;margin:auto">${mapSVG({map:meta.map,k:K(),fin:true,sides:"AB",clip:"",key:"f",done:done()})}</div>
+  <p><select id="nextmap" style="width:auto;margin-right:8px">${opts}</select><button class="btn" data-act="again2">Play again</button></p></div>`}
+const views={landing,lobby,room};
+// ---------- RENDER
+function render(){const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;
+  $("#app").innerHTML=views[st.view]()+(st.toast?`<div class="toast">${esc(st.toast)}</div>`:"");
+  if(id){const e=document.getElementById(id);if(e){e.focus();try{e.setSelectionRange(pos,pos)}catch(x){}}}
+  const fd=$("#feed");if(fd)fd.scrollTop=fd.scrollHeight;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("path.thread[data-f]").forEach(p=>{p.style.strokeDasharray=p.dataset.f+" 2"})))}
+function confetti(){if(confetti.on)return;confetti.on=1;for(let i=0;i<30;i++){const h=document.createElement("div");h.className="heart";h.textContent=["❦","⚜","✦"][i%3];h.style.left=Math.random()*100+"vw";h.style.animationDelay=Math.random()*2+"s";$("#fx").appendChild(h)}setTimeout(()=>{$("#fx").innerHTML="";confetti.on=0},7000)}
+// ---------- EVENTS
+document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t)return;const a=t.dataset.act,id=t.dataset.id;
+  if(a==="lobby"){st.view="lobby";st.err="";if(meta)st.view="room";render()}
+  else if(a==="pick"){st.pick=id;render()}else if(a==="create")createRoom();else if(a==="join")joinRoom();
+  else if(a==="leave")leave();else if(a==="tab"){st.tab=id;render()}else if(a==="loc"){st.sel=id;st.tab="mine";render()}
+  else if(a==="submit")submit();else if(a==="hint"){st.hints[curIdx()]=1;render()}
+  else if(a==="piece")sharePiece();else if(a==="shareclue"){const p=M().puz[curIdx()];post("clue","My clue: "+(role==="A"?p.ca:p.cb));st.tab="shared";render()}
+  else if(a==="send"){const v=st.d.chat||"";st.d.chat="";post("chat",v);render()}
+  else if(a==="copy"){try{navigator.clipboard.writeText(code);toast("Code copied")}catch(x){toast("Code: "+code)}}
+  else if(a==="again")restart();else if(a==="again2")restart(($("#nextmap")||{}).value)});
+document.addEventListener("input",e=>{const i=e.target.id;if(i==="name"||i==="jcode"||i==="ans"||i==="chat")st.d[i]=e.target.value});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const a=e.target.dataset&&e.target.dataset.enter;if(a==="submit")submit();else if(a==="join")joinRoom();else if(a==="send")document.querySelector('[data-act=send]').click()});
+setInterval(()=>{if(!meta||!meta.p2||st.view!=="room")return;const t=$("#timer");if(t){t.textContent="⏱ "+fmt(remaining());t.classList.toggle("low",remaining()<60000)}if(lost()&&!lostShown){lostShown=true;render()}},1000);
+// ---------- LOCAL BACKEND (used only when served by server.js)
+function localDb(){const nm=p=>p.split("/").pop(),snap=(id,d)=>({id,exists:d!==undefined,data:()=>d,metadata:{}});
+ const call=(op,path,data)=>fetch("/api/"+op,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path,data})}).then(r=>{if(!r.ok)throw new Error("Server error");return r.json()});
+ const watch=(type,path,cb,err)=>{const es=new EventSource("/api/watch?type="+type+"&path="+encodeURIComponent(path));es.onmessage=e=>cb(JSON.parse(e.data));es.onerror=()=>err&&err({message:"Connection to server lost"});return()=>es.close()};
+ const doc=path=>({id:nm(path),path,get:()=>call("get",path).then(r=>snap(nm(path),r.data)),set:d=>call("set",path,d),update:d=>call("update",path,d),onSnapshot:(n,e)=>watch("doc",path,m=>n(snap(nm(path),m.data)),e),collection:p=>col(path+"/"+p)});
+ const col=path=>({doc:id=>doc(path+"/"+id),add:d=>call("set",path+"/"+Math.random().toString(36).slice(2,12),d),onSnapshot:(n,e)=>watch("col",path,m=>n({docs:m.docs.map(x=>snap(x.id,x.data))}),e)});
+ return{doc,collection:col}}
+// ---------- BOOT
+render();
+(async()=>{try{try{db=await claude.use("db")}catch(x){}if(!db){try{if((await fetch("/api/ping")).ok)db=localDb()}catch(x){}}let rc="";try{rc=localStorage.getItem("tm_room")||""}catch(e){}if(db&&rc){st.d.name="";await joinRoom(rc)}else render()}catch(e){render()}})();
+</script></body></html>
